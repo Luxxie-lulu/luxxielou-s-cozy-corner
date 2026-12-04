@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Open Luxxielou's Cozy Corner
+Comment=Start local preview server and open Luxxielou's Cozy Corner in browser
+Exec=/home/luxxielou/Website/open-site.sh
+Icon=text-html
+Terminal=false
+Categories=Network;WebBrowser;

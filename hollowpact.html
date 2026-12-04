@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hollowpact (Playable Prototype) — Luxxielou's Cozy Corner</title>
+  <meta name="description" content="Play the early Godot web prototype of Hollowpact, a dark fantasy roguelike deckbuilder by Luxxielou.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#prototype-frame">Skip to game player</a>
+
+  <div class="zine-shell">
+    <!-- MASTHEAD -->
+    <header class="masthead" role="banner">
+      <div class="masthead-top-strip">
+        <span>ISSUE NO. 01 // SPECIAL EDITION</span>
+        <span aria-hidden="true">//</span>
+        <span>HOLLOWPACT PLAYABLE PROTOTYPE</span>
+        <span aria-hidden="true">//</span>
+        <span>GODOT WEB BUILD</span>
+      </div>
+
+      <div class="masthead-title-row">
+        <div class="masthead-ornament" aria-hidden="true">* * *</div>
+        <h1>Luxxielou's Cozy Corner</h1>
+        <p class="masthead-tagline">Hollowpact &mdash; Dark Fantasy Roguelike Deckbuilder Prototype</p>
+      </div>
+
+      <nav class="zine-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">[ &laquo; Back to Zine ]</a></li>
+          <li><a href="index.html#about">[ About Me ]</a></li>
+          <li><a href="index.html#books">[ Books ]</a></li>
+          <li><a href="index.html#games">[ Devlog ]</a></li>
+          <li><a href="index.html#contact">[ Contact ]</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="zine-main prototype-main">
+      <div class="section-header">
+        <span class="section-kicker">PLAYABLE BUILD // IN DEVELOPMENT</span>
+        <h2>Hollowpact &mdash; Web Prototype</h2>
+      </div>
+
+      <div class="prototype-toolbar">
+        <div class="game-tags prototype-tags">
+          <span>Dark Fantasy</span>
+          <span>Roguelike Deckbuilder</span>
+          <span>Engine: Godot</span>
+        </div>
+        <div class="prototype-actions">
+          <button type="button" id="prototype-fullscreen-btn" class="retro-btn retro-btn-secondary">
+            [ Fullscreen ]
+          </button>
+          <a class="retro-btn" href="Webgame/webgame.html" target="_blank" rel="noopener noreferrer">
+            &raquo; Open Raw Game Tab
+          </a>
+        </div>
+      </div>
+
+      <div id="coi-notice" class="coi-notice" role="status" hidden>
+        Enabling browser thread isolation for Godot Web&hellip;
+      </div>
+
+      <div class="prototype-frame-wrap" id="prototype-container">
+        <iframe
+          id="prototype-frame"
+          class="prototype-iframe"
+          src="Webgame/webgame.html"
+          title="Hollowpact playable Godot web prototype"
+          allow="autoplay; fullscreen; gamepad; cross-origin-isolated"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="prototype-notes">
+        <p>
+          <strong>Note:</strong> Click inside the game window after it loads to focus keyboard and mouse input. This is an early development build exported from Godot.
+        </p>
+        <p class="prototype-back-row">
+          <a class="retro-btn retro-btn-secondary" href="index.html#games">&laquo; Return to Game Devlog</a>
+        </p>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="zine-footer">
+      <p>
+        <strong>Luxxielou's Cozy Corner</strong> &bull; Indie Fiction &amp; Game Dev Webzine &bull; <a href="mailto:briarlux@proton.me">briarlux@proton.me</a> &bull; <a href="https://discord.gg/NxGp6WTvq" target="_blank" rel="noopener noreferrer">Discord</a> &bull; <a href="https://www.patreon.com/cw/Luxxielou" target="_blank" rel="noopener noreferrer">Patreon</a>
+      </p>
+      <p class="footer-sub">
+        <a href="index.html">[ Home ]</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Enable Cross-Origin Isolation via service worker on static hosts (e.g., GitHub Pages)
+      // when server COOP/COEP headers are not sent natively.
+      if (!window.crossOriginIsolated && window.isSecureContext && "serviceWorker" in navigator) {
+        var notice = document.getElementById("coi-notice");
+        if (!sessionStorage.getItem("coiReloaded")) {
+          if (notice) {
+            notice.hidden = false;
+          }
+          navigator.serviceWorker.addEventListener("controllerchange", function () {
+            if (!sessionStorage.getItem("coiReloaded")) {
+              sessionStorage.setItem("coiReloaded", "1");
+              window.location.reload();
+            }
+          });
+          navigator.serviceWorker.register("coi-sw.js").then(function (reg) {
+            if (reg.active && !navigator.serviceWorker.controller) {
+              sessionStorage.setItem("coiReloaded", "1");
+              window.location.reload();
+              return;
+            }
+            reg.addEventListener("updatefound", function () {
+              var worker = reg.installing;
+              if (!worker) return;
+              worker.addEventListener("statechange", function () {
+                if (worker.state === "activated" && !sessionStorage.getItem("coiReloaded")) {
+                  sessionStorage.setItem("coiReloaded", "1");
+                  window.location.reload();
+                }
+              });
+            });
+          }).catch(function () {
+            if (notice) {
+              notice.hidden = true;
+            }
+          });
+        }
+      }
+
+      var fsBtn = document.getElementById("prototype-fullscreen-btn");
+      var container = document.getElementById("prototype-container");
+      var frame = document.getElementById("prototype-frame");
+
+      if (fsBtn && container) {
+        fsBtn.addEventListener("click", function () {
+          var target = container;
+          if (document.fullscreenElement) {
+            document.exitFullscreen();
+          } else if (target.requestFullscreen) {
+            target.requestFullscreen().then(function () {
+              if (frame) frame.focus();
+            }).catch(function () {});
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
