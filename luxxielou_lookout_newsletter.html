@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luxxielou Lookout | The Weekly Gazette</title>
+<style>
+:root{--ink:#29251f;--muted:#6d6253;--paper:#f4eddd;--paper2:#e9dec8;--line:#b8a98c;--wine:#713c43;--moss:#4c5945;--gold:#a17b42}
+*{box-sizing:border-box} body{margin:0;background:#d8cbb3;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+.page{max-width:1120px;margin:28px auto;background:var(--paper);padding:clamp(18px,4vw,48px);box-shadow:0 14px 45px #46362230;border:1px solid #b6a589}
+.topline{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:8px;font:11px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}
+.brand{display:flex;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px 0 16px}
+.sig{font-size:42px;color:var(--wine);line-height:1}
+h1{font-size:clamp(42px,8vw,92px);line-height:.82;letter-spacing:-.055em;margin:0;font-weight:900}
+.kicker{font:italic 15px Georgia,serif;letter-spacing:.04em;margin-top:13px;color:var(--moss)}
+.rule{border-top:4px double var(--ink);border-bottom:1px solid var(--ink);height:8px}
+.issue{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 0;font:12px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.lead{display:grid;grid-template-columns:1.5fr .8fr;gap:25px;padding:24px 0;border-bottom:2px solid var(--ink)}
+.label{font:700 10px Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--wine)}
+h2{font-size:clamp(30px,5vw,55px);line-height:.98;margin:10px 0 12px;letter-spacing:-.03em}
+.deck{font-size:18px;line-height:1.5;color:#4e4539}
+.feature-art{min-height:250px;position:relative;overflow:hidden;border:5px double #c6b18b;background:#17131f}.feature-art img{display:block;width:100%;height:100%;min-height:250px;object-fit:cover}
+
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:24px 0;border-bottom:1px solid var(--ink)}
+article{min-width:0} article+article{border-left:1px solid var(--line);padding-left:20px}
+h3{font-size:25px;line-height:1.05;margin:8px 0}
+p{font-size:15px;line-height:1.58;margin:9px 0}
+.smallhead{font:700 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--moss)}
+.pull{font-size:23px;font-style:italic;line-height:1.2;color:var(--wine);border-top:2px solid var(--wine);border-bottom:2px solid var(--wine);padding:13px 0;margin:15px 0}
+.diary{display:grid;grid-template-columns:.65fr 1.35fr;gap:25px;padding:24px 0;border-bottom:2px solid var(--ink)}
+.note{background:var(--paper2);padding:18px;border:1px solid var(--line)}
+.note h3{font-size:27px}
+.roadmap{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.step{flex:1;min-width:130px;border:1px solid var(--line);padding:12px;background:#eee4d1}
+.step strong{display:block;font:700 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--wine);margin-bottom:7px}
+.step span{font-size:14px;line-height:1.35}
+.books{padding:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:24px;border-bottom:1px solid var(--ink)}
+.bookcard{padding:14px 16px;border:1px solid var(--line);background:#eee4d1}
+.bookcard h3{font-size:23px}
+.cta{margin:24px 0;background:var(--moss);color:#f7eedb;padding:22px;text-align:center}
+.cta h2{font-size:32px;margin:0 0 8px}
+.cta p{max-width:620px;margin:0 auto 14px}
+.btn{display:inline-block;color:var(--moss);background:#f4eddd;text-decoration:none;padding:10px 18px;font:700 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;border:1px solid #d9c8a4}
+footer{border-top:4px double var(--ink);padding-top:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font:11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.placeholder{color:#7a6c59;font-style:italic}
+@media(max-width:720px){.lead,.diary{grid-template-columns:1fr}.columns{grid-template-columns:1fr}.columns article+article{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.books{grid-template-columns:1fr}.feature-art{min-height:180px}.feature-art img{min-height:180px}.topline{font-size:9px}.brand{gap:9px}.sig{font-size:26px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topline"><span>Independent creative dispatch</span><span>Books · Games · Making things</span></div>
+  <header class="brand">
+    <div class="sig" aria-hidden="true">✦</div>
+    <div><h1>Luxxielou<br>Lookout</h1><div class="kicker">A little news from the worlds in progress</div></div>
+    <div class="sig" aria-hidden="true">✦</div>
+  </header>
+  <div class="rule"></div>
+  <div class="issue"><span>Published by Briar Lux &amp; luxxielou</span><span>Weekly edition · Issue <span class="placeholder">[number]</span> · <span class="placeholder">[date]</span></span></div>
+
+  <section class="lead">
+    <div>
+      <div class="label">The week's headline · Game desk</div>
+      <h2>Hollowpact's First Demo Is Complete!</h2>
+      <p class="deck">The first playable demo has crossed the finish line. The Lookout checks in on what this milestone means and what lies ahead on the development road.</p>
+      <p><strong>From the dev desk:</strong> <span class="placeholder">[Add a short personal update: what is playable, what you're proud of, and what comes next.]</span></p>
+      <p class="smallhead">Next stop: the Hollowpact roadmap</p>
+    </div>
+    <div class="feature-art"><img src="hollowpact-demo-art.webp" alt="Hollowpact, a roguelike deckbuilder: a card-wielding heroine faces a gothic castle beneath a crimson moon"></div>
+  </section>
+
+  <section class="columns">
+    <article>
+      <div class="label">The writing desk</div>
+      <h3>Fresh Ink &amp; Secret Pages</h3>
+      <p>New releases, works in progress, and little glimpses behind the curtain of Briar Lux's books.</p>
+      <p class="placeholder">[Featured title, genre, one-sentence hook, and sneak-peek excerpt.]</p>
+      <div class="pull">“A story is never quite finished while its world is still whispering.”</div>
+      <p class="smallhead">Book news · <span class="placeholder">[release or update]</span></p>
+    </article>
+    <article>
+      <div class="label">The game desk</div>
+      <h3>Hollowpact: Road Notes</h3>
+      <p>The demo is complete. Now the roadmap gets its own column, with progress notes, next milestones, and the occasional bug that thinks it pays rent.</p>
+      <div class="roadmap">
+        <div class="step"><strong>Completed</strong><span>First demo</span></div>
+        <div class="step"><strong>Up next</strong><span class="placeholder">[Next confirmed milestone]</span></div>
+        <div class="step"><strong>On the horizon</strong><span class="placeholder">[Later goal, if announced]</span></div>
+      </div>
+      <p class="smallhead">Screenshots &amp; progress · <span class="placeholder">[link or image]</span></p>
+    </article>
+    <article>
+      <div class="label">Coming down the lane</div>
+      <h3>Release Radar</h3>
+      <p>A tidy noticeboard for upcoming books, game milestones, demo updates, and launch dates.</p>
+      <p><strong>Books:</strong> <span class="placeholder">[Title · status/date]</span></p>
+      <p><strong>Hollowpact:</strong> <span class="placeholder">[Next public milestone/date]</span></p>
+      <p class="smallhead">Dates appear here once confirmed. No crystal-ball deadlines!</p>
+    </article>
+  </section>
+
+  <section class="diary">
+    <aside class="note">
+      <div class="label">From the editor</div>
+      <h3>A Note from Briar</h3>
+      <p class="placeholder">[Your weekly personal note: a small win, a creative struggle, a favorite inspiration, or a thank-you to readers.]</p>
+      <p class="smallhead">Signed, Briar Lux</p>
+    </aside>
+    <div>
+      <div class="label">Behind the scenes</div>
+      <h2 style="font-size:36px">The Workshop Window</h2>
+      <p>Pull up a chair and peek at the messy, marvelous middle: sketches, notes, experiments, soundtrack discoveries, story scraps, and the little decisions that shape a book or game.</p>
+      <p class="placeholder">[This week's behind-the-scenes feature: what you're making, why it matters, and one visual or detail readers can enjoy.]</p>
+      <p class="smallhead">A creator's diary · Weekly dispatch</p>
+    </div>
+  </section>
+
+  <section class="books">
+    <div>
+      <div class="label">Book shelf · Announcements</div>
+      <h3>New on the Shelf</h3>
+      <div class="bookcard"><h3 class="placeholder">[New release title]</h3><p class="placeholder">[Short description, publication date, and where to find it.]</p></div>
+    </div>
+    <div>
+      <div class="label">Book shelf · In progress</div>
+      <h3>Pages Still Brewing</h3>
+      <div class="bookcard"><h3 class="placeholder">[Work-in-progress title]</h3><p class="placeholder">[A teaser, current stage, or small excerpt. Keep secrets deliciously intact.]</p></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Come Along for the Story</h2>
+    <p>Support the books, follow the game-making journey, and find the extra notes tucked beyond the newspaper's edge.</p>
+    <a class="btn" href="[PASTE-PATREON-URL]" target="_blank" rel="noopener">Visit Briar &amp; luxxielou on Patreon ↗</a>
+    <p style="font-size:12px;margin-top:12px"><span class="placeholder">[Optional: Patreon benefit or call-to-action]</span></p>
+  </section>
+  <footer><span><a href="index.html">Luxxielou's Cozy Corner</a> · Luxxielou Lookout · Briar Lux &amp; luxxielou</span><span>Made with ink, imagination &amp; a little deadline magic</span></footer>
+</main>
+</body>
+</html>
